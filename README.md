@@ -41,36 +41,26 @@
 ### 전체 구조
 
 ```mermaid
-flowchart LR
-  subgraph Browser["브라우저 (public/, 바닐라 JS)"]
-    APP[app.js 렌더링·이벤트]
-    PLN[planner.js 구간·시각·합계]
-    RT[routing.js 경로 조회·큐·캐시]
-    MAP[map.js 카카오 지도]
-    AUTH[auth.js 서버 동기화]
-  end
-  subgraph Server["Node.js 서버 (127.0.0.1:8000)"]
-    SRV[server.js 라우팅·CSRF·Host 검사]
-    TR[server/transit.js]
-    TG[server/tago.js]
-    SDB[server/db.js]
-  end
-  DB[(SQLite)]
-  KMAP[[카카오맵 JS SDK]]
-  KREST[[카카오 대중교통 REST]]
-  TAGO[[TAGO 열차정보]]
-  OSRM[[OSRM]]
-  CADDY[Caddy HTTPS]
+flowchart TB
+  B["브라우저 · 바닐라 JS<br/>app.js · planner.js · routing.js · map.js · auth.js"]
+  KMAP[["카카오맵 JS SDK"]]
+  OSRM[["OSRM<br/>도보·자전거·자동차 경로"]]
+  CADDY["Caddy HTTPS"]
+  SRV["server.js<br/>라우팅 · CSRF · Host 검사"]
+  TR["transit.js"]
+  TG["tago.js"]
+  KREST[["카카오 대중교통 REST"]]
+  TAGO[["TAGO 열차정보"]]
+  DB[("SQLite<br/>계정 · 여행 · API 캐시")]
 
-  CADDY --> SRV
-  APP --> PLN --> RT
-  APP --> MAP --> KMAP
-  RT --> OSRM
-  RT -->|/api/transit| SRV --> TR --> KREST
+  B --> KMAP
+  B --> OSRM
+  B -->|"/api/*"| CADDY --> SRV
+  SRV --> TR --> KREST
   SRV --> TG --> TAGO
-  TR --> SDB --> DB
-  TG --> SDB
-  AUTH -->|/api/*| SRV --> SDB
+  SRV --> DB
+  TR --> DB
+  TG --> DB
 ```
 
 ### 핵심 구현 기능
