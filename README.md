@@ -173,3 +173,9 @@ npm run reset-password -- <아이디>   # 비밀번호 재설정 CLI
   4. 여행 공유 링크와 읽기/쓰기 권한
   5. DB 백업 서버 밖 보관
   6. 해외 일정 지원(Google Maps)
+
+---
+
+## 9. 라이선스
+
+MIT License로 배포합니다. 자세한 내용은 [LICENSE](LICENSE)를 참고하세요.
